@@ -99,6 +99,23 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opac
 .btn:hover:after{left:130%}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
+
+/* Peningkatan interaksi: hero, ikon layanan, dan transisi halaman */
+@keyframes sm-hero-in{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sm-icon-pop{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-5deg)}}
+.hero .eyebrow,.hero h1,.hero p,.hero .btn{animation:sm-hero-in .75s both}
+.hero h1{animation-delay:.1s}.hero p{animation-delay:.22s}.hero .btn{animation-delay:.34s}
+.service h3{display:flex;align-items:center;gap:11px}
+.service h3:before{content:"✦";flex:0 0 36px;width:36px;height:36px;display:inline-grid;place-items:center;border:1px solid #d8b66d70;border-radius:10px;color:var(--g);font-size:17px;background:linear-gradient(145deg,#d8b66d1c,#ffffff05);transition:transform .25s,background .25s}
+.service:nth-child(3n+1) h3:before{content:"◇"}
+.service:nth-child(3n+2) h3:before{content:"◎"}
+.service:nth-child(3n) h3:before{content:"⌁"}
+.service:hover h3:before{animation:sm-icon-pop .7s ease-in-out infinite;background:#d8b66d20}
+body{animation:sm-page-in .45s ease both}
+@keyframes sm-page-in{from{opacity:.55}to{opacity:1}}
+body.sm-page-leave{opacity:0;transition:opacity .18s ease}
+@media(prefers-reduced-motion:reduce){.hero .eyebrow,.hero h1,.hero p,.hero .btn,body{animation:none!important}.service:hover h3:before{animation:none!important}body.sm-page-leave{transition:none}}
+
 </style></head><body>
 <header class="top"><nav class="wrap"><a class="brand" href="index.html"><span class="mark">S</span>SERUMPUN<small>MANAGEMENT</small></a><div class="navlinks"><ul><li><a class="" href="index.html">Beranda</a></li><li><a class="" href="tentang.html">Tentang Kami</a></li><li><a class="" href="layanan.html">Layanan</a></li><li><a class="active" href="digital-scoring.html">Digital Scoring</a></li><li><a class="" href="kontak.html">Kontak</a></li></ul></div><a class="btn outline" href="kontak.html">Hubungi Kami</a></nav></header>
 <main>
